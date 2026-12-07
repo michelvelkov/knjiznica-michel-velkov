@@ -21,24 +21,32 @@
         </div>
     </div>
 
-    <section class="panel detail-panel form-panel" aria-labelledby="book-details">
-        <h2 id="book-details">Podatki o knjigi</h2>
-        <dl class="facts">
-            <dt>Avtor</dt>
-            <dd>
-                @if($book->author)
-                    <a href="{{ route('authors.show', $book->author) }}">{{ $book->author->first_name }} {{ $book->author->last_name }}</a>
-                @else
-                    Avtor izbrisan
-                @endif
-            </dd>
-            <dt>Kategorija</dt><dd>{{ $book->category?->name ?? '—' }}</dd>
-            <dt>ISBN</dt><dd>{{ $book->isbn }}</dd>
-            <dt>Jezik</dt><dd>{{ ucfirst($book->languageName()) }}</dd>
-            <dt>Število strani</dt><dd>{{ $book->pages }}</dd>
-            <dt>Število izvodov</dt><dd>{{ $book->copies }}</dd>
-            <dt>Na voljo za izposojo</dt><dd><span @class(['status', 'available' => $book->is_available])>{{ $book->is_available ? 'Da' : 'Ne' }}</span></dd>
-            <dt>Datum izida</dt><dd>{{ $book->published_at?->format('j. n. Y \\o\\b H:i') ?? '—' }}</dd>
-        </dl>
-    </section>
+    <div class="details-grid book-details-grid">
+        <section class="panel detail-panel" aria-labelledby="book-details">
+            <h2 id="book-details">Podatki o knjigi</h2>
+            <dl class="facts">
+                <dt>Avtor</dt>
+                <dd>
+                    @if($book->author)
+                        <a href="{{ route('authors.show', $book->author) }}">{{ $book->author->first_name }} {{ $book->author->last_name }}</a>
+                    @else
+                        Avtor izbrisan
+                    @endif
+                </dd>
+                <dt>Kategorija</dt><dd>{{ $book->category?->name ?? '—' }}</dd>
+                <dt>ISBN</dt><dd>{{ $book->isbn }}</dd>
+                <dt>Jezik</dt><dd>{{ ucfirst($book->languageName()) }}</dd>
+                <dt>Število strani</dt><dd>{{ $book->pages }}</dd>
+                <dt>Datum izida</dt><dd>{{ $book->published_at?->format('j. n. Y \\o\\b H:i') ?? '—' }}</dd>
+            </dl>
+        </section>
+        <section class="panel detail-panel" aria-labelledby="loan-details">
+            <h2 id="loan-details">Izposoja</h2>
+            <dl class="facts">
+                <dt>Število izvodov</dt><dd>{{ $book->copies }}</dd>
+                <dt>Na voljo</dt>
+                <dd><span @class(['status', 'available' => $book->is_available])>{{ $book->is_available ? 'Da' : 'Ne' }}</span></dd>
+            </dl>
+        </section>
+    </div>
 @endsection

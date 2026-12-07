@@ -22,6 +22,7 @@ class BookController extends Controller
             $filters['na_voljo'] = 1;
         }
 
+        // Avtorje knjig na trenutni strani naložimo z eno skupno poizvedbo.
         $books = Book::with('author')
             ->when($search !== '', fn ($books) => $books->whereLike('title', '%'.$search.'%'))
             ->when($availableOnly, fn ($books) => $books->where('is_available', true))

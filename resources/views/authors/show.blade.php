@@ -25,6 +25,8 @@
                 <dt>Aktiven v katalogu</dt><dd>{{ $author->is_active ? 'Da' : 'Ne' }}</dd>
             </dl>
             @if($author->bio)
+                <hr>
+                <h2>Življenjepis</h2>
                 <p class="biography">{{ $author->bio }}</p>
             @endif
         </section>

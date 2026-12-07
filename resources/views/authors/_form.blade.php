@@ -26,7 +26,7 @@
 @error('bio') <small id="bio-error" class="field-error">{{ $message }}</small> @enderror
 
 <input name="is_active" type="hidden" value="0">
-<label for="is_active">
+<label for="is_active" class="form-option">
     <input id="is_active" name="is_active" type="checkbox" value="1" @checked(old('is_active', $author->is_active)) @error('is_active') aria-invalid="true" aria-describedby="is_active-error" @enderror>
     Aktiven v katalogu
 </label>

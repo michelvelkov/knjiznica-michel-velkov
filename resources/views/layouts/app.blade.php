@@ -8,16 +8,20 @@
     <link rel="stylesheet" href="{{ asset('knjiznica.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
     <header class="site-header">
-        <nav class="container site-nav" aria-label="Glavna navigacija">
-            <a class="brand" href="{{ route('books.index') }}">Knjižnica</a>
+        <nav class="site-nav" aria-label="Glavna navigacija">
+            <a class="brand" href="{{ route('books.index') }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Knjižnica
+            </a>
             <ul>
                 <li><a href="{{ route('books.index') }}" @if(request()->routeIs('books.*')) aria-current="true" @endif>Knjige</a></li>
                 <li><a href="{{ route('authors.index') }}" @if(request()->routeIs('authors.*')) aria-current="true" @endif>Avtorji</a></li>
             </ul>
         </nav>
     </header>
-    <main class="container page">
+    <main id="vsebina" class="page" tabindex="-1">
         @if(session('success'))
             <p class="notice" role="status">{{ session('success') }}</p>
         @endif

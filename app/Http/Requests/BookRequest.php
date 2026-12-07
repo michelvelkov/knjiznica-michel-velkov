@@ -26,6 +26,7 @@ class BookRequest extends FormRequest
             'author_id' => ['bail', 'required', 'integer', Rule::exists('authors', 'id')->whereNull('deleted_at')],
             'category_id' => [
                 'bail', 'nullable', 'integer',
+                // Ob urejanju lahko ohranimo že dodeljeno arhivirano kategorijo.
                 Rule::when(
                     $book?->category_id === null || $this->integer('category_id') !== (int) $book->category_id,
                     [Rule::exists('categories', 'id')->whereNull('deleted_at')->where('is_visible', true)],

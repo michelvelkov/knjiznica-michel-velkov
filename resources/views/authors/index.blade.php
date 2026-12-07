@@ -9,13 +9,14 @@
     </div>
 
     <div class="panel table-panel">
+        <div class="catalog-summary"><span>Avtorjev v katalogu <strong>{{ $authors->count() }}</strong></span></div>
         <table class="catalog-table" aria-label="Seznam avtorjev">
             <thead>
                 <tr>
                     <th scope="col">Avtor</th>
                     <th scope="col" class="wide-column">Letnica rojstva</th>
-                    <th scope="col">Knjige</th>
-                    <th scope="col" class="wide-column">Aktiven</th>
+                    <th scope="col" class="number">Knjige</th>
+                    <th scope="col">Aktiven</th>
                     <th scope="col"><span class="sr-only">Dejanja</span></th>
                 </tr>
             </thead>
@@ -24,8 +25,8 @@
                     <tr>
                         <th scope="row"><a href="{{ route('authors.show', $author) }}">{{ $author->first_name }} {{ $author->last_name }}</a></th>
                         <td class="wide-column">{{ $author->birth_year ?? '—' }}</td>
-                        <td>{{ $author->books_count }}</td>
-                        <td class="wide-column">{{ $author->is_active ? 'Da' : 'Ne' }}</td>
+                        <td class="number">{{ $author->books_count }}</td>
+                        <td><span @class(['status', 'available' => $author->is_active])>{{ $author->is_active ? 'Da' : 'Ne' }}</span></td>
                         <td class="row-action"><a href="{{ route('authors.edit', $author) }}">Uredi</a></td>
                     </tr>
                 @empty

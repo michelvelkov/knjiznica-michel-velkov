@@ -1,3 +1,4 @@
+<h2>Bibliografski podatki</h2>
 <div class="form-grid">
     <div>
         <label for="title">Naslov</label>
@@ -54,20 +55,28 @@
         @error('pages') <small id="pages-error" class="field-error">{{ $message }}</small> @enderror
     </div>
     <div>
-        <label for="copies">Število izvodov</label>
-        <input id="copies" name="copies" type="number" value="{{ old('copies', $book->copies) }}" @error('copies') aria-invalid="true" aria-describedby="copies-error" @enderror>
-        @error('copies') <small id="copies-error" class="field-error">{{ $message }}</small> @enderror
-    </div>
-    <div>
         <label for="published_at">Datum in čas izida</label>
         <input id="published_at" name="published_at" type="datetime-local" value="{{ old('published_at', $book->published_at?->format('Y-m-d\TH:i')) }}" @error('published_at') aria-invalid="true" aria-describedby="published_at-error" @enderror>
         @error('published_at') <small id="published_at-error" class="field-error">{{ $message }}</small> @enderror
     </div>
 </div>
 
-<input name="is_available" type="hidden" value="0">
-<label for="is_available">
-    <input id="is_available" name="is_available" type="checkbox" value="1" @checked(old('is_available', $book->is_available)) @error('is_available') aria-invalid="true" aria-describedby="is_available-error" @enderror>
-    Na voljo za izposojo
-</label>
-@error('is_available') <small id="is_available-error" class="field-error">{{ $message }}</small> @enderror
+<section class="form-section" aria-labelledby="book-loan">
+    <h2 id="book-loan">Izposoja</h2>
+    <div class="form-grid">
+        <div>
+            <label for="copies">Število izvodov</label>
+            <input id="copies" name="copies" type="number" value="{{ old('copies', $book->copies) }}" @error('copies') aria-invalid="true" aria-describedby="copies-error" @enderror>
+            @error('copies') <small id="copies-error" class="field-error">{{ $message }}</small> @enderror
+        </div>
+        <div class="form-option-field">
+            {{-- Brskalnik pri prazni kljukici pošlje samo skrito vrednost 0. --}}
+            <input name="is_available" type="hidden" value="0">
+            <label for="is_available" class="form-option">
+                <input id="is_available" name="is_available" type="checkbox" value="1" @checked(old('is_available', $book->is_available)) @error('is_available') aria-invalid="true" aria-describedby="is_available-error" @enderror>
+                Na voljo za izposojo
+            </label>
+            @error('is_available') <small id="is_available-error" class="field-error">{{ $message }}</small> @enderror
+        </div>
+    </div>
+</section>
