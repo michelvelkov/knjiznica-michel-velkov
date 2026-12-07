@@ -157,6 +157,35 @@ class LibraryTest extends TestCase
         $this->get(route('books.show', $book))->assertNotFound();
     }
 
+    public function test_availability_filter_combines_with_search_and_stays_on_the_next_page(): void
+    {
+        $this->seed();
+
+        $this->get(route('books.index', ['na_voljo' => 1]))
+            ->assertOk()
+            ->assertViewHas('books', function ($books): bool {
+                parse_str(parse_url($books->nextPageUrl() ?? '', PHP_URL_QUERY) ?? '', $filters);
+
+                return $books->total() === 11
+                    && $books->getCollection()->every(fn (Book $book) => $book->is_available)
+                    && ($filters['na_voljo'] ?? null) === '1'
+                    && ($filters['page'] ?? null) === '2';
+            });
+
+        $this->get(route('books.index', ['na_voljo' => 1, 'page' => 2]))
+            ->assertOk()
+            ->assertSee('Stran 2 od 2')
+            ->assertViewHas('books', fn ($books) => $books->count() === 1 && $books->first()->is_available);
+
+        $this->get(route('books.index', ['search' => 'Nada', 'na_voljo' => 1]))
+            ->assertOk()
+            ->assertSee('Nobena knjiga ne ustreza izbranim filtrom.')
+            ->assertDontSee('>Nada</a>', false);
+
+        $this->get(route('books.index', ['search' => 'Nada']))
+            ->assertOk()->assertSee('>Nada</a>', false);
+    }
+
     public function test_editing_a_book_preserves_its_archived_category(): void
     {
         $category = Category::create(['name' => 'Zbirka', 'slug' => 'zbirka']);

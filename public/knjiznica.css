@@ -79,6 +79,7 @@
 }
 .catalog-search .search-input { min-width: 0; flex: 1 1 14rem; max-width: 24rem; }
 .catalog-search input, .catalog-search button { margin: 0; }
+.catalog-available { display: flex; align-items: center; gap: 0.45rem; min-height: 3.15rem; margin: 0; white-space: nowrap; }
 .catalog-search input[type="search"], .catalog-search > button { border-radius: var(--pico-border-radius); }
 .catalog-search > button { flex: 0 0 auto; width: auto; }
 .catalog-search > a { align-self: center; margin-top: 1.3rem; }
@@ -125,5 +126,6 @@ button.danger:hover { --pico-color: #732a25; --pico-border-color: #732a25; }
     .catalog-table th, .catalog-table td { padding-inline: 0.65rem; }
     .details-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
     .catalog-search { flex-wrap: wrap; }
+    .catalog-search .search-input { flex-basis: 100%; max-width: none; }
     .catalog-search > a { margin-top: 0; }
 }

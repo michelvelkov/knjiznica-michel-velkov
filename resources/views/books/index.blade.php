@@ -14,8 +14,12 @@
                 <label for="search">Iskanje po naslovu</label>
                 <input id="search" type="search" name="search" value="{{ $search }}">
             </div>
+            <label class="catalog-available">
+                <input type="checkbox" name="na_voljo" value="1" @checked($availableOnly)>
+                Samo na voljo
+            </label>
             <button type="submit">Poišči</button>
-            @if($search !== '')
+            @if($filters !== [])
                 <a href="{{ route('books.index') }}">Počisti</a>
             @endif
         </form>
@@ -52,7 +56,7 @@
                 @empty
                     <tr>
                         <td colspan="7" class="empty-state">
-                            {{ $search === '' ? 'V katalogu še ni knjig.' : 'Iskanje ni našlo nobene knjige.' }}
+                            {{ $filters === [] ? 'V katalogu še ni knjig.' : 'Nobena knjiga ne ustreza izbranim filtrom.' }}
                         </td>
                     </tr>
                 @endforelse

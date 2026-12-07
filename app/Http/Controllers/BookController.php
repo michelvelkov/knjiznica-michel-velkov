@@ -16,15 +16,21 @@ class BookController extends Controller
     {
         $query = $request->query('search');
         $search = is_string($query) ? mb_substr(trim($query), 0, 255) : '';
+        $availableOnly = $request->boolean('na_voljo');
+        $filters = $search !== '' ? ['search' => $search] : [];
+        if ($availableOnly) {
+            $filters['na_voljo'] = 1;
+        }
 
         $books = Book::with('author')
             ->when($search !== '', fn ($books) => $books->whereLike('title', '%'.$search.'%'))
+            ->when($availableOnly, fn ($books) => $books->where('is_available', true))
             ->orderBy('title')
             ->orderBy('id')
             ->paginate(10)
-            ->appends($search !== '' ? ['search' => $search] : []);
+            ->appends($filters);
 
-        return view('books.index', compact('books', 'search'));
+        return view('books.index', compact('books', 'search', 'availableOnly', 'filters'));
     }
 
     public function create(): View
